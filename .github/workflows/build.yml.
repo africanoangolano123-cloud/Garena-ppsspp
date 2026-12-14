@@ -1,0 +1,22 @@
+name: Compilar jogo PSP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: ghcr.io/pspdev/pspdev:latest
+    steps:
+      - name: Baixar o codigo
+        uses: actions/checkout@v4
+
+      - name: Compilar
+        run: make
+
+      - name: Guardar o EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArenaPSP
+          path: EBOOT.PBP
